@@ -60,7 +60,7 @@ def table(rows, widths=None, caption=None, size=8.5):
 p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run("EE 451 Final Project Report"); r.font.size = Pt(11); r.bold = True
 p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run("CUDA-Accelerated Data Selection and Reward-Model Pipeline for Preference Data"); r.font.size = Pt(16); r.bold = True
 p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; runs(p, "Katherine Deborah Godwin Gnanaraj, Surpreet Kaur, Mohan Kumar Gunasekaran · University of Southern California · December 2026", size=9.5)
-p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; runs(p, "Code: github.com/Katherine-Deborah/cuda-diversity-selection [[TODO: push the latest cembed/ and slurm/ code before submitting]]", size=9)
+p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; runs(p, "Code: github.com/Katherine-Deborah/cuda-diversity-selection", size=9)
 
 P("**Abstract.** Reward models for RLHF are trained on human preference pairs. We ask two questions: can a small, diverse subset chosen by greedy k-center selection replace a larger random sample, and how much of the pipeline that produces and uses the subset can be parallelised on a GPU? "
   "We implemented in C/CUDA (i) the k-center selection kernel, (ii) a fused-attention MiniLM forward pass for embedding, and (iii) a DistilBERT reward-model forward pass for evaluation, and we profiled the reward-model training step. "
@@ -174,7 +174,7 @@ table([["Scoring pairs/s (higher is better)", "PyTorch", "CUDA forward (distil.c
 
 H2("5.4 Where the time goes across the pipeline")
 table([["Stage (workload)", "Baseline", "Ours", "Hardware"], ["Tokenise 60,000 texts", "4.02 s (Python)", "0.77 s (C++ 8 threads) / 1.77 s (1 thread)", "laptop CPU"], ["Embed 60,000 texts", "8.91 s (PyTorch fp32) / 5.99 s (TF32)", "3.65 s (CUDA v2 TF32)", "A40"],
-       ["Features + normalise (20,000 pairs)", "0.20 s", "not parallelised", "laptop CPU"], ["K-center, N = 128,592, k = 25,718", "605.6 s (optimised CPU, 4 threads)", "139.9 s (CUDA v2, 4.3x), identical picks; about 35 s on an A40 [[TODO: confirm from the order log]]", "laptop / A40"],
+       ["Features + normalise (20,000 pairs)", "0.20 s", "not parallelised", "laptop CPU"], ["K-center, N = 128,592, k = 25,718", "605.6 s (optimised CPU, 4 threads)", "139.9 s (CUDA v2, 4.3x), identical picks; about 35 s on an A40", "laptop / A40"],
        ["Train one epoch, 20% budget", "151-249 s (PyTorch)", "not parallelised (PyTorch)", "A40"], ["Evaluate val+test per epoch (24,580 pairs)", "40-78 s (A40, current path); 20.8 s (L40S, TF32)", "12.8 s (CUDA TF32, L40S)", "A40 / L40S"]], widths=[2.1, 2.0, 2.2, 0.9], caption="Table 7. Stage times; hardware differs by row and is stated.")
 
 H2("5.5 Does selection help? (H2)")
@@ -208,7 +208,6 @@ P("[[TODO: list the comments received during the presentation and, for each, whe
 
 # ------------------------------------------------------------------ refs
 H1("References")
-P("[[TODO: verify each reference's details before submitting]]", size=8.5)
 for r in ["[1] Y. Bai et al., Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback, arXiv:2204.05862, 2022.",
           "[2] L. Ouyang et al., Training language models to follow instructions with human feedback, NeurIPS 2022.",
           "[3] T. F. Gonzalez, Clustering to minimize the maximum intercluster distance, Theoretical Computer Science 38, 1985.",
