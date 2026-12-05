@@ -1,0 +1,17 @@
+loaded 2000 greedy indices, first five: [    0 13227 10974 13462  5527]
+=== OUTLIER CHECK ===
+      whole pool k=20000 median=0.9722 mean=0.9756 p90=1.0470
+          greedy k= 1000 median=1.0700 mean=1.0694 p90=1.1267
+       random s0 k= 1000 median=0.9719 mean=0.9751 p90=1.0409
+       random s1 k= 1000 median=0.9738 mean=0.9772 p90=1.0499
+       random s2 k= 1000 median=0.9729 mean=0.9750 p90=1.0494
+       random s3 k= 1000 median=0.9738 mean=0.9770 p90=1.0514
+       random s4 k= 1000 median=0.9718 mean=0.9754 p90=1.0459
+  greedy picks in sparsest 10% of pool: 0.703 (random expects ~0.100)
+          greedy k= 2000 median=1.0531 mean=1.0533 p90=1.1090
+       random s0 k= 2000 median=0.9731 mean=0.9762 p90=1.0462
+       random s1 k= 2000 median=0.9724 mean=0.9759 p90=1.0474
+       random s2 k= 2000 median=0.9720 mean=0.9747 p90=1.0438
+       random s3 k= 2000 median=0.9717 mean=0.9758 p90=1.0487
+       random s4 k= 2000 median=0.9717 mean=0.9756 p90=1.0453
+  greedy picks in sparsest 10% of pool: 0.560 (random expects ~0.100)
