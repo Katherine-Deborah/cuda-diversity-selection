@@ -1,0 +1,1 @@
+{"1": {"cpu": 0.0200808, "cuda": 0.138552, "identical": true}, "100": {"cpu": 2.02902, "cuda": 0.582896, "identical": true}, "500": {"cpu": 10.0575, "cuda": 2.44666, "identical": true}, "1000": {"cpu": 21.046, "cuda": 4.75142, "identical": true}, "2000": {"cpu": 39.6048, "cuda": 9.2229, "identical": true}}

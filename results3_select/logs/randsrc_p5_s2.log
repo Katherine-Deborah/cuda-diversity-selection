@@ -1,0 +1,91 @@
+train pairs: 6430 {'harmless-base': 686, 'helpful-online': 2096, 'helpful-rejection-sampled': 2444, 'helpful-base': 1204}
+Token indices sequence length is longer than the specified maximum sequence length for this model (536 > 512). Running this sequence through the model will result in indexing errors
+  step 10 loss 0.688 t=11s
+  step 20 loss 0.666 t=18s
+  step 30 loss 0.693 t=25s
+  step 40 loss 0.691 t=33s
+  step 50 loss 0.674 t=40s
+  step 60 loss 0.692 t=48s
+  step 70 loss 0.654 t=55s
+  step 80 loss 0.695 t=63s
+  step 90 loss 0.664 t=70s
+  step 100 loss 0.695 t=78s
+  step 110 loss 0.668 t=85s
+  step 120 loss 0.702 t=93s
+  step 130 loss 0.714 t=100s
+  step 140 loss 0.711 t=108s
+  step 150 loss 0.688 t=115s
+  step 160 loss 0.650 t=123s
+  step 170 loss 0.689 t=130s
+  step 180 loss 0.714 t=137s
+  step 190 loss 0.778 t=145s
+  step 200 loss 0.699 t=152s
+{'epoch': 1, 'train_loss': 0.6773924528440433, 'steps': 201, 'acc': 0.5578987002372742, 'loss': 0.6785953640937805, 'test': {'acc': 0.5566534144059869, 'acc_helpful': 0.6092147435897436, 'acc_harmless': 0.4147923875432526, 'n': 8552}, 'stop': False}
+  step 210 loss 0.638 t=335s
+  step 220 loss 0.650 t=342s
+  step 230 loss 0.647 t=350s
+  step 240 loss 0.537 t=357s
+  step 250 loss 0.591 t=365s
+  step 260 loss 0.663 t=372s
+  step 270 loss 0.645 t=379s
+  step 280 loss 0.585 t=387s
+  step 290 loss 0.534 t=394s
+  step 300 loss 0.618 t=402s
+  step 310 loss 0.646 t=409s
+  step 320 loss 0.510 t=417s
+  step 330 loss 0.729 t=424s
+  step 340 loss 0.601 t=432s
+  step 350 loss 0.613 t=439s
+  step 360 loss 0.689 t=447s
+  step 370 loss 0.546 t=454s
+  step 380 loss 0.647 t=461s
+  step 390 loss 0.680 t=469s
+  step 400 loss 0.576 t=476s
+{'epoch': 2, 'train_loss': 0.6223606661620054, 'steps': 402, 'acc': 0.5598328113555908, 'loss': 0.6952043771743774, 'test': {'acc': 0.5474158091674463, 'acc_helpful': 0.5810096153846154, 'acc_harmless': 0.45674740484429066, 'n': 8552}, 'stop': False}
+  step 410 loss 0.374 t=659s
+  step 420 loss 0.545 t=666s
+  step 430 loss 0.203 t=674s
+  step 440 loss 0.394 t=681s
+  step 450 loss 0.487 t=689s
+  step 460 loss 0.340 t=696s
+  step 470 loss 0.346 t=704s
+  step 480 loss 0.391 t=711s
+  step 490 loss 0.414 t=719s
+  step 500 loss 0.384 t=726s
+  step 510 loss 0.463 t=734s
+  step 520 loss 0.299 t=741s
+  step 530 loss 0.293 t=748s
+  step 540 loss 0.362 t=756s
+  step 550 loss 0.368 t=763s
+  step 560 loss 0.351 t=771s
+  step 570 loss 0.323 t=778s
+  step 580 loss 0.243 t=786s
+  step 590 loss 0.428 t=793s
+  step 600 loss 0.399 t=801s
+{'epoch': 3, 'train_loss': 0.36491690019020506, 'steps': 603, 'acc': 0.5577738881111145, 'loss': 0.8879803419113159, 'test': {'acc': 0.5474158091674463, 'acc_helpful': 0.5662660256410257, 'acc_harmless': 0.49653979238754326, 'n': 8552}, 'stop': False}
+  step 610 loss 0.246 t=983s
+  step 620 loss 0.045 t=991s
+  step 630 loss 0.058 t=998s
+  step 640 loss 0.107 t=1005s
+  step 650 loss 0.117 t=1013s
+  step 660 loss 0.162 t=1020s
+  step 670 loss 0.084 t=1028s
+  step 680 loss 0.081 t=1035s
+  step 690 loss 0.091 t=1043s
+  step 700 loss 0.222 t=1050s
+  step 710 loss 0.096 t=1058s
+  step 720 loss 0.137 t=1065s
+  step 730 loss 0.067 t=1073s
+  step 740 loss 0.061 t=1080s
+  step 750 loss 0.214 t=1088s
+  step 760 loss 0.076 t=1095s
+  step 770 loss 0.084 t=1103s
+  step 780 loss 0.133 t=1110s
+  step 790 loss 0.138 t=1117s
+  step 800 loss 0.155 t=1125s
+{'epoch': 4, 'train_loss': 0.11552083684074743, 'steps': 804, 'acc': 0.5490391850471497, 'loss': 1.3625807762145996, 'test': {'acc': 0.547766604303087, 'acc_helpful': 0.557451923076923, 'acc_harmless': 0.5216262975778547, 'n': 8552}, 'stop': True}
+Traceback (most recent call last):
+  File "~/ee451-diverse/src/exp_select.py", line 46, in <module>
+    res, model = R.train(R.prep(sel), R.prep(val), epochs=EPOCHS, seed=SEED, eval0=False, lr=LR, on_epoch=cb)
+    ^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)

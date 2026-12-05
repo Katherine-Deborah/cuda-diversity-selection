@@ -1,0 +1,43 @@
+NVIDIA L40S
+pairs 16028
+weights floats 66363649
+Token indices sequence length is longer than the specified maximum sequence length for this model (516 > 512). Running this sequence through the model will result in indexing errors
+sequences 32056 max len 256 mean len 158.74139006738207
+torch sorted fp32 b64: 17.65s (908 pairs/s)
+torch sorted tf32 b64: 8.74s (1834 pairs/s)
+torch sorted tf32 b256: 9.93s (1613 pairs/s)
+torch current path (fp32): 548 pairs/s
+torch current path (tf32): 1184 pairs/s
+DONE
+arch sm_89
+== cuda fp32 batch 64
+sequences 32056  batch 64  tf32 0  real tokens 5088614  padded 5096128 (waste 0.15%)
+gpu 18.74 s  wall 18.77 s  (1708 sequences/s = 854 pairs/s)  linear-layer 23.09 TFLOP/s on gpu time
+== cuda fp32 batch 256
+sequences 32056  batch 256  tf32 0  real tokens 5088614  padded 5119104 (waste 0.60%)
+gpu 18.32 s  wall 18.33 s  (1749 sequences/s = 874 pairs/s)  linear-layer 23.74 TFLOP/s on gpu time
+== cuda tf32 batch 64
+sequences 32056  batch 64  tf32 1  real tokens 5088614  padded 5096128 (waste 0.15%)
+gpu 8.33 s  wall 8.35 s  (3841 sequences/s = 1921 pairs/s)  linear-layer 51.99 TFLOP/s on gpu time
+== cuda tf32 batch 256
+sequences 32056  batch 256  tf32 1  real tokens 5088614  padded 5119104 (waste 0.60%)
+gpu 8.49 s  wall 8.50 s  (3770 sequences/s = 1885 pairs/s)  linear-layer 51.20 TFLOP/s on gpu time
+== per-kernel profile, tf32 batch 64
+sequences 32056  batch 64  tf32 1  real tokens 5088614  padded 5096128 (waste 0.15%)
+gpu 8.34 s  wall 8.37 s  (3831 sequences/s = 1915 pairs/s)  linear-layer 51.88 TFLOP/s on gpu time
+  embed+LN            0.02 s    0.3%
+  GEMM qkv            1.23 s   14.8%
+  fused attention     2.07 s   24.8%
+  GEMM attn-out       0.45 s    5.4%
+  bias+res+LN         0.48 s    5.7%
+  GEMM ffn1           1.55 s   18.6%
+  bias+GELU           0.91 s   10.9%
+  GEMM ffn2           1.62 s   19.4%
+  cls head            0.00 s    0.0%
+golden: n=32056  score std 0.0654  accuracy 0.4961
+run               max|diff|  diff/std  sign agree  accuracy
+fp32_b256          8.79e-07  1.34e-05      1.0000    0.4961
+fp32_b64           8.34e-07  1.28e-05      1.0000    0.4961
+tf32_b256          5.04e-04  7.71e-03      0.9988    0.4962
+tf32_b64           5.04e-04  7.71e-03      0.9988    0.4962
+DONE

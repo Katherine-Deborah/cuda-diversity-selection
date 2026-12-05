@@ -3,9 +3,10 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 ENCODERS = {"minilm": "sentence-transformers/all-MiniLM-L6-v2", "bge-small": "BAAI/bge-small-en-v1.5"}
+REVISIONS = {"minilm": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"}   # MiniLM revision cached on the laptop that produced the embeddings (bge-small: not pinned)
 
 def load(name, device="cuda"):
-    return SentenceTransformer(ENCODERS[name], device=device)
+    return SentenceTransformer(ENCODERS[name], device=device, revision=REVISIONS.get(name))
 
 def _enc(m, texts, side, bs=64):
     m.tokenizer.truncation_side = side  # HF truncates before adding [CLS]/[SEP], so specials are kept

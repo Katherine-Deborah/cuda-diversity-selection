@@ -1,0 +1,6 @@
+==PROF== Connected to process 32256 (C:\Users\Katherine\Documents\diverse\bench_local\kcenter_cuda_bs.exe)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+CUDA N=20000 D=1152 k=4
+Time: 0.381976 seconds
+Selected indices: 0 13227 10974 13462
+==PROF== Disconnected from process 32256

@@ -1,0 +1,5 @@
+golden: n=4096  score std 0.0552  accuracy 0.4878
+run               max|diff|  diff/std  sign agree  accuracy
+fp32_b256          5.36e-07  9.72e-06      1.0000    0.4878
+fp32_b64           5.36e-07  9.72e-06      1.0000    0.4878
+FINISHED

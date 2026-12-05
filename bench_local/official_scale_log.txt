@@ -1,0 +1,5 @@
+features (128592, 1152) k 25718
+CUDA v2 (laptop GTX 1650 Ti): 139.9s
+optimized CPU (AVX2, 4 threads): 605.6s  picks identical to v2: True
+speedup 4.3x
+DONE

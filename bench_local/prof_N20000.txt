@@ -1,0 +1,6 @@
+N=20000 D=1152, one round, mean of 100 repeats; update kernel streams 92.2 MB
+variant                               H2D(us) update(us) reduce(us)    D2H(us)  merge(us) | round(us)  update GB/s
+v1 original, 256 threads/block           49.4     3937.2       13.6       26.7        0.1 |    4027.0         23.4
+v1 original, 32 threads/block            51.1     2091.3        9.5       21.8        0.5 |    2174.2         44.1
+v2 coalesced+GPU loop, 256 thr/blk          0      666.4        7.6          0          0 |     676.1        138.3   (gather 7.5 us)
+v2 coalesced+GPU loop, 32 thr/blk           0      599.1        7.2          0          0 |     607.5        153.8   (gather 6.9 us)

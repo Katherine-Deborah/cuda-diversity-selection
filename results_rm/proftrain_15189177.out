@@ -1,0 +1,8 @@
+NVIDIA A40
+Token indices sequence length is longer than the specified maximum sequence length for this model (516 > 512). Running this sequence through the model will result in indexing errors
+train tokens real 539940 padded 1008240 (waste 46.4%); mean len 132
+dropout_on_tf32_off: step 0.310s (fwd 0.102 bwd 0.198 opt 0.010) | eval 314 pairs/s | peak 2362 MB | 20% epoch: train 249s + eval 78s (eval 24%)
+dropout_on_tf32_on: step 0.188s (fwd 0.056 bwd 0.122 opt 0.010) | eval 619 pairs/s | peak 2363 MB | 20% epoch: train 151s + eval 40s (eval 21%)
+dropout_off_tf32_off: step 0.305s (fwd 0.100 bwd 0.195 opt 0.010) | eval 313 pairs/s | peak 2339 MB | 20% epoch: train 246s + eval 79s (eval 24%)
+dropout_off_tf32_on: step 0.182s (fwd 0.054 bwd 0.118 opt 0.010) | eval 618 pairs/s | peak 2339 MB | 20% epoch: train 146s + eval 40s (eval 21%)
+DONE

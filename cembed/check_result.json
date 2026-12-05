@@ -1,0 +1,32 @@
+{
+ "P": {
+  "min_cos": 0.9999998211860657,
+  "mean_cos": 1.0,
+  "max_abs_diff": 2.086162567138672e-07,
+  "nan": 0,
+  "timing": [
+   "texts 20000  batch 64  tf32 0  real tokens 1955391  padded 1963136",
+   "gpu 35.97 s  wall 36.04 s  (555 texts/s)  linear-layer 1.16 TFLOP/s on gpu time"
+  ]
+ },
+ "A": {
+  "min_cos": 0.9999998211860657,
+  "mean_cos": 1.0,
+  "max_abs_diff": 3.725290298461914e-07,
+  "nan": 0,
+  "timing": [
+   "texts 20000  batch 64  tf32 0  real tokens 788536  padded 796640",
+   "gpu 13.92 s  wall 13.98 s  (1430 texts/s)  linear-layer 1.22 TFLOP/s on gpu time"
+  ]
+ },
+ "B": {
+  "min_cos": 0.9999997615814209,
+  "mean_cos": 1.0,
+  "max_abs_diff": 3.46451997756958e-07,
+  "nan": 0,
+  "timing": [
+   "texts 20000  batch 64  tf32 0  real tokens 988233  padded 996544",
+   "gpu 17.73 s  wall 17.80 s  (1123 texts/s)  linear-layer 1.19 TFLOP/s on gpu time"
+  ]
+ }
+}

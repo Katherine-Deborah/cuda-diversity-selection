@@ -1,0 +1,16 @@
+N=135694 K=13569 D=384  subsets=36001/36838/18553/44302  OpenMP threads=8
+max |q_gpu - q_cpu| = 9.54e-07
+  check CPU 1 thr  PASS  (picks 13569, quotas match: yes, picks below top-half threshold: 0)
+  check CPU OpenMP PASS  (picks 13569, quotas match: yes, picks below top-half threshold: 0)
+  check GPU        PASS  (picks 13569, quotas match: yes, picks below top-half threshold: 0)
+  GPU repeat with same seed identical: yes
+  GPU different seed differs: yes
+  (sampling uses a different RNG than Python/CPU, so the sampled sets differ by design; the top-half sets are what must agree)
+
+median of 15 runs (ms):
+  CPU, 1 thread               51.41
+  CPU, OpenMP  8 threads      23.35   (distance pass only is parallel)
+  GPU, data resident           3.27   (of which distance kernel 2.70)
+  GPU, end to end            154.14   (copy A,B,subset in + select + K indices out)
+  speedup vs 1 thread: resident 15.7x, end-to-end 0.3x;  vs OpenMP: resident 7.1x, end-to-end 0.2x
+CSV,135694,13569,51.406,23.353,2.704,3.269,154.140

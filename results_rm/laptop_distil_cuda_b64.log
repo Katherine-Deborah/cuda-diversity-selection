@@ -1,0 +1,2 @@
+sequences 4096  batch 64  tf32 0  real tokens 546537  padded 553920 (waste 1.33%)
+gpu 49.10 s  wall 49.11 s  (83 sequences/s = 42 pairs/s)  linear-layer 0.96 TFLOP/s on gpu time

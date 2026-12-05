@@ -1,0 +1,13 @@
+randsrc  done 0s
+dissimstrathalf done 1s
+kcsrc    done 97s
+kcsrchalf done 176s
+kcenter  done 385s
+
+minilm norm=final pca=0 k=2000 seeds=10 alpha=0.5 clusters=200   (val pairs 16776, ties=0.5)
+method      acc %    sd      gap vs randsrc (pts)  % of full
+randsrc     53.21  0.80                          
+dissimstrathalf    53.78  0.42       +0.56 [-0.04,+1.17]
+kcsrc       52.37  0.53       -0.84 [-1.49,-0.19]
+kcsrchalf    53.27  0.37       +0.06 [-0.43,+0.54]
+kcenter     51.89  0.44       -1.32 [-1.99,-0.65]

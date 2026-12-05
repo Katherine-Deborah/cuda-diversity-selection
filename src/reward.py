@@ -1,7 +1,7 @@
 """Plan step 7 pilot: DistilBERT + scalar head, pairwise loss -softplus(-(r+ - r-)).
 Usage: python src/reward.py overfit | python src/reward.py compare
 Writes data/reward_pilot.json"""
-import json, random, sys, time, numpy as np, torch, torch.nn as nn, torch.nn.functional as Fn
+import json, os, random, sys, time, numpy as np, torch, torch.nn as nn, torch.nn.functional as Fn
 from transformers import AutoModel, AutoTokenizer
 from normalize import feat_final
 from kcenter import kcenter
@@ -23,7 +23,7 @@ def batchify(seqs):
 
 class RM(nn.Module):
     def __init__(s):
-        super().__init__(); s.enc = AutoModel.from_pretrained(NAME, revision=REV); s.head = nn.Linear(768, 1)
+        super().__init__(); s.enc = AutoModel.from_pretrained(NAME, revision=REV, **(dict(dropout=0., attention_dropout=0.) if os.environ.get('NO_DROPOUT') else {})); s.head = nn.Linear(768, 1)  # NO_DROPOUT=1 -> dropout off (for the CUDA-equivalence check)
     def forward(s, ids, m): return s.head(s.enc(input_ids=ids, attention_mask=m).last_hidden_state[:, 0]).squeeze(-1)
 
 def scores(model, pairs):  # pairs: list of (chosen_ids, rejected_ids) -> (r+, r-)
@@ -33,17 +33,20 @@ def scores(model, pairs):  # pairs: list of (chosen_ids, rejected_ids) -> (r+, r
 def prep(rs): return [(encode(r["context"], r["chosen"]), encode(r["context"], r["rejected"])) for r in rs]
 
 @torch.no_grad()
-def evaluate(model, data):
-    model.eval(); rp, rm = [], []
+def margins(model, data):  # r(chosen) - r(rejected) per pair, in input order
+    model.eval(); out = []
     for i in range(0, len(data), 16):
-        a, b = scores(model, data[i:i + 16]); rp.append(a.float().cpu()); rm.append(b.float().cpu())
-    rp, rm = torch.cat(rp), torch.cat(rm)
-    return dict(acc=float((rp > rm).float().mean()), loss=float(Fn.softplus(-(rp - rm)).mean()))
+        a, b = scores(model, data[i:i + 16]); out.append((a - b).float().cpu())
+    return torch.cat(out)
 
-def train(train_data, val_data, epochs, seed=0, log=None):
+def evaluate(model, data):  # ties (margin == 0, e.g. identical replies) count 0.5, same as the fast harness
+    d = margins(model, data)
+    return dict(acc=float(((d > 0).float() + 0.5 * (d == 0).float()).mean()), loss=float(Fn.softplus(-d).mean()))
+
+def train(train_data, val_data, epochs, seed=0, log=None, eval0=True, keep=False, lr=LR, on_epoch=None):
     torch.manual_seed(seed); random.seed(seed); np.random.seed(seed)   # same seed => same head init for every method
-    model = RM().to(dev); opt = torch.optim.AdamW(model.parameters(), lr=LR)
-    g = random.Random(seed); hist = [dict(epoch=0, **evaluate(model, val_data))] if val_data else []
+    model = RM().to(dev); opt = torch.optim.AdamW(model.parameters(), lr=lr)
+    g = random.Random(seed); hist = [dict(epoch=0, **evaluate(model, val_data))] if (val_data and eval0) else []
     torch.cuda.reset_peak_memory_stats(); t0 = time.time(); steps = 0
     for ep in range(1, epochs + 1):
         model.train(); idx = list(range(len(train_data))); g.shuffle(idx); losses = []
@@ -55,8 +58,11 @@ def train(train_data, val_data, epochs, seed=0, log=None):
             opt.step(); steps += 1
             if steps % 10 == 0: print(f'  step {steps} loss {np.mean(losses[-4:]):.3f} t={time.time()-t0:.0f}s', flush=True)
         h = dict(epoch=ep, train_loss=float(np.mean(losses)), steps=steps, **(evaluate(model, val_data) if val_data else {}))
+        if on_epoch: h.update(on_epoch(ep, model, h))   # optional per-epoch extras (e.g. test accuracy); may set stop=True
         hist.append(h); print(h, flush=True)
-    return dict(history=hist, train_sec=time.time() - t0, peak_gpu_mb=torch.cuda.max_memory_allocated() / 2**20)
+        if h.get('stop'): break
+    res = dict(history=hist, train_sec=time.time() - t0, peak_gpu_mb=torch.cuda.max_memory_allocated() / 2**20)
+    return (res, model) if keep else res
 
 if __name__ == "__main__":
     mode = sys.argv[1]; rows = {}
@@ -84,6 +90,11 @@ if __name__ == "__main__":
             if s_ in (2, 11): print("clock/power:", clk(), flush=True)
         out = dict(step_sec=ts, median_step_sec=float(np.median(ts[2:])), peak_gpu_mb=torch.cuda.max_memory_allocated() / 2**20)
         print(out)
+    elif mode == "scaling":  # random nested subsets of the train split, one seed, 2 epochs each
+        tr = random.Random(0).sample([r for r in rows.values() if r["split"] == "train"], 4000); vd = prep(val)
+        for n in (500, 1000, 2000, 4000):
+            print("== n =", n, flush=True); out[f"n{n}"] = train(prep(tr[:n]), vd, epochs=2)
+            json.dump(out, open("data/reward_pilot_scaling.json", "w"), indent=2)   # saved after each size
     elif mode == "signal":  # is there ANY learning signal with more data? all 2000 pilot pairs, 2 epochs
         out["all2000"] = train(prep(pool), prep(val), epochs=2)
     else:

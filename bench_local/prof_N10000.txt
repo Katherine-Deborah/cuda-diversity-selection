@@ -1,0 +1,5 @@
+variant                               H2D(us) update(us) reduce(us)    D2H(us)  merge(us) | round(us)  update GB/s
+v1 original, 256 threads/block           32.0     1115.6        6.7       23.6        0.0 |    1178.0         41.3
+v1 original, 32 threads/block            32.3     1021.6        8.1       21.0        0.2 |    1083.3         45.1
+v2 coalesced+GPU loop, 256 thr/blk          0      326.6        9.4          0          0 |     337.6        141.1   (gather 6.7 us)
+v2 coalesced+GPU loop, 32 thr/blk           0      310.7       16.3          0          0 |     319.4        148.3   (gather 16.5 us)

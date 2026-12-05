@@ -1,0 +1,10 @@
+pairs 2048
+weights floats 66363649
+Token indices sequence length is longer than the specified maximum sequence length for this model (516 > 512). Running this sequence through the model will result in indexing errors
+sequences 4096 max len 256 mean len 133.431884765625
+torch sorted fp32 b64: 43.88s (47 pairs/s)
+torch sorted tf32 b64: 44.45s (46 pairs/s)
+torch sorted tf32 b256: 81.05s (25 pairs/s)
+torch current path (fp32): 24 pairs/s
+torch current path (tf32): 24 pairs/s
+DONE

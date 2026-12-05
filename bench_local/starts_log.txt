@@ -1,0 +1,5 @@
+1 35222 Time: 539.312 seconds
+2 14824 Time: 537.744 seconds
+3 62380 Time: 536.947 seconds
+4 61878 Time: 629.538 seconds
+5 66963 Time: 632.41 seconds

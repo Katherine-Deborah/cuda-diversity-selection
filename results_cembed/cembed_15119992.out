@@ -1,0 +1,76 @@
+NVIDIA A40, 1740 MHz
+arch sm_86
+== fp32 batch 64 side P
+texts 20000  batch 64  tf32 0  real tokens 1955391  padded 1963136
+gpu 4.25 s  wall 4.28 s  (4672 texts/s)  linear-layer 9.81 TFLOP/s on gpu time
+== fp32 batch 64 side A
+texts 20000  batch 64  tf32 0  real tokens 788536  padded 796640
+gpu 1.69 s  wall 1.72 s  (11634 texts/s)  linear-layer 9.98 TFLOP/s on gpu time
+== fp32 batch 64 side B
+texts 20000  batch 64  tf32 0  real tokens 988233  padded 996544
+gpu 2.10 s  wall 2.12 s  (9423 texts/s)  linear-layer 10.09 TFLOP/s on gpu time
+== fp32 batch 256 side P
+texts 20000  batch 256  tf32 0  real tokens 1955391  padded 1987072
+gpu 4.05 s  wall 4.08 s  (4905 texts/s)  linear-layer 10.42 TFLOP/s on gpu time
+== fp32 batch 256 side A
+texts 20000  batch 256  tf32 0  real tokens 788536  padded 821344
+gpu 1.61 s  wall 1.63 s  (12297 texts/s)  linear-layer 10.84 TFLOP/s on gpu time
+== fp32 batch 256 side B
+texts 20000  batch 256  tf32 0  real tokens 988233  padded 1020288
+gpu 2.00 s  wall 2.02 s  (9902 texts/s)  linear-layer 10.82 TFLOP/s on gpu time
+== tf32 batch 64 side P
+texts 20000  batch 64  tf32 1  real tokens 1955391  padded 1963136
+gpu 2.76 s  wall 2.79 s  (7175 texts/s)  linear-layer 15.12 TFLOP/s on gpu time
+== tf32 batch 64 side A
+texts 20000  batch 64  tf32 1  real tokens 788536  padded 796640
+gpu 1.09 s  wall 1.11 s  (18031 texts/s)  linear-layer 15.49 TFLOP/s on gpu time
+== tf32 batch 64 side B
+texts 20000  batch 64  tf32 1  real tokens 988233  padded 996544
+gpu 1.36 s  wall 1.39 s  (14422 texts/s)  linear-layer 15.52 TFLOP/s on gpu time
+== tf32 batch 256 side P
+texts 20000  batch 256  tf32 1  real tokens 1955391  padded 1987072
+gpu 2.64 s  wall 2.67 s  (7500 texts/s)  linear-layer 15.97 TFLOP/s on gpu time
+== tf32 batch 256 side A
+texts 20000  batch 256  tf32 1  real tokens 788536  padded 821344
+gpu 1.03 s  wall 1.04 s  (19280 texts/s)  linear-layer 16.98 TFLOP/s on gpu time
+== tf32 batch 256 side B
+texts 20000  batch 256  tf32 1  real tokens 988233  padded 1020288
+gpu 1.29 s  wall 1.30 s  (15328 texts/s)  linear-layer 16.80 TFLOP/s on gpu time
+== per-kernel profile, fp32 batch 64, contexts
+texts 20000  batch 64  tf32 0  real tokens 1955391  padded 1963136
+gpu 4.22 s  wall 4.26 s  (4698 texts/s)  linear-layer 9.88 TFLOP/s on gpu time
+  embed+LN            0.01 s    0.2%
+  GEMM qkv            0.60 s   14.3%
+  qkv split+bias      0.20 s    4.7%
+  GEMM scores         0.34 s    8.1%
+  softmax             0.37 s    8.8%
+  GEMM context        0.43 s   10.2%
+  merge heads         0.07 s    1.6%
+  GEMM attn-out       0.23 s    5.4%
+  bias+res+LN         0.21 s    4.9%
+  GEMM ffn1           0.74 s   17.4%
+  bias+GELU           0.26 s    6.2%
+  GEMM ffn2           0.76 s   18.1%
+  pool+norm           0.01 s    0.2%
+== per-kernel profile, tf32 batch 64, contexts
+texts 20000  batch 64  tf32 1  real tokens 1955391  padded 1963136
+gpu 2.78 s  wall 2.83 s  (7058 texts/s)  linear-layer 14.97 TFLOP/s on gpu time
+  embed+LN            0.01 s    0.3%
+  GEMM qkv            0.32 s   11.3%
+  qkv split+bias      0.20 s    7.0%
+  GEMM scores         0.30 s   10.7%
+  softmax             0.37 s   13.4%
+  GEMM context        0.29 s   10.3%
+  merge heads         0.07 s    2.4%
+  GEMM attn-out       0.13 s    4.6%
+  bias+res+LN         0.20 s    7.2%
+  GEMM ffn1           0.35 s   12.7%
+  bias+GELU           0.26 s    9.3%
+  GEMM ffn2           0.29 s   10.6%
+  pool+norm           0.01 s    0.2%
+run                       min cos  max |diff|  k-center picks kept
+fp32_b256               0.9999998    3.65e-07                1.000
+fp32_b64                0.9999998    3.73e-07                1.000
+tf32_b256               0.9999989    2.66e-04                0.935
+tf32_b64                0.9999989    2.79e-04                1.000
+DONE
