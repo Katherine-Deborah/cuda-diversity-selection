@@ -10,6 +10,9 @@ NAME, REV = "distilbert/distilbert-base-uncased", "12040accade4e8a0f71eabdb258fe
 L, R = 256, 128          # total tokens incl. [CLS],[SEP],[SEP]; response capped at R tokens, context gets the rest (left-truncated)
 LR, EFF_BS, MICRO = 2e-5, 32, 8   # micro = pairs per forward (2*micro sequences)
 tok = AutoTokenizer.from_pretrained(NAME, revision=REV); dev = "cuda"
+TF32, BUCKET = bool(os.environ.get("TF32")), bool(os.environ.get("BUCKET"))   # TF32=1: tensor-core matmuls; BUCKET=1: length-sort inside each step / eval (same maths, less padding)
+torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = TF32
+plen = lambda p: max(len(p[0]), len(p[1]))
 
 def encode(ctx, resp):
     r = tok(resp, add_special_tokens=False)["input_ids"][:R]
@@ -34,10 +37,11 @@ def prep(rs): return [(encode(r["context"], r["chosen"]), encode(r["context"], r
 
 @torch.no_grad()
 def margins(model, data):  # r(chosen) - r(rejected) per pair, in input order
-    model.eval(); out = []
-    for i in range(0, len(data), 16):
-        a, b = scores(model, data[i:i + 16]); out.append((a - b).float().cpu())
-    return torch.cat(out)
+    model.eval(); out = []; order = sorted(range(len(data)), key=lambda i: plen(data[i])) if BUCKET else list(range(len(data)))
+    for i in range(0, len(order), 16):
+        a, b = scores(model, [data[j] for j in order[i:i + 16]]); out.append((a - b).float().cpu())
+    d = torch.cat(out); r = torch.empty_like(d); r[torch.tensor(order)] = d   # undo the sort
+    return r
 
 def evaluate(model, data):  # ties (margin == 0, e.g. identical replies) count 0.5, same as the fast harness
     d = margins(model, data)
@@ -52,6 +56,7 @@ def train(train_data, val_data, epochs, seed=0, log=None, eval0=True, keep=False
         model.train(); idx = list(range(len(train_data))); g.shuffle(idx); losses = []
         for s in range(0, len(idx), EFF_BS):
             batch = [train_data[i] for i in idx[s:s + EFF_BS]]; opt.zero_grad()
+            if BUCKET: batch.sort(key=plen)
             for j in range(0, len(batch), MICRO):
                 mb = batch[j:j + MICRO]; a, b = scores(model, mb)
                 loss = Fn.softplus(-(a - b)).sum() / len(batch); loss.backward(); losses.append(loss.item() * len(batch) / len(mb))

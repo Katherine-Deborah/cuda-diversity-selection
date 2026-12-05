@@ -1,0 +1,26 @@
+TF32 + length-bucketed reward-model training: how to run it (A40/A100/L40S; about 10 min for the profile, about 1 h per accuracy run)
+
+WHAT IT TESTS
+ src/reward.py now has two env switches: TF32=1 (tensor-core matmuls) and BUCKET=1 (sort by length inside each 32-pair step and in eval; same maths, less padding).
+ Baseline numbers (A40, fp32, no bucketing): step 0.310 s, TF32 0.188 s, padding 46%, 20% epoch 249 s train + 78 s eval.
+
+STEP 1  setup (once)
+ scp rm_bundle.tgz <netid>@discovery.usc.edu:~
+ mkdir -p ~/ee451-diverse && cd ~/ee451-diverse && tar xzf ../rm_bundle.tgz
+ sed -i 's/\r$//' slurm/*.sbatch tests/*.py && mkdir -p slurm/logs
+ sed -i 's/^#SBATCH --account=.*/#SBATCH --account=YOUR_ACCOUNT/' slurm/fast.sbatch
+ Needs a conda env named ee451-pilot with torch + transformers + numpy (if you do not have one:
+   module load conda; conda create -n ee451-pilot python=3.11 -y; conda activate ee451-pilot; pip install torch transformers numpy)
+ The 5 files it needs from the bundle: src/reward.py, src/exp_select.py, src/profile_train.py, data_prof/train2k.jsonl, data_prof/val1k.jsonl.
+ Also needs src/normalize.py and src/kcenter.py (from select_bundle.tgz or the GitHub repo) because reward.py imports them.
+
+STEP 2  PROFILE ONLY (this is the useful part, no other data needed)
+ PROFILE_ONLY=1 sbatch --gres=gpu:a40:1 --time=00:45:00 --array=0 slurm/fast.sbatch
+ (try a100 / l40s if the A40s are busy; do NOT use p100/v100 for TF32, they have none)
+ Send back: slurm/logs/fast_<jobid>_0.out, data_prof/profile_train_bucket.json, data_prof/profile_train_nobucket.json, and the GPU name printed at the top.
+
+STEP 3  accuracy check (optional, needs select_bundle.tgz + emb_minilm_train.npz extracted, and the k-center order built with slurm/order.sbatch)
+ sbatch --gres=gpu:a40:1 --time=01:30:00 --array=0-2 slurm/fast.sbatch
+ Compare with randsrc 5%: 54.89 +- 0.15 (3 seeds, dropout on). Send back results3/logs/fast_randsrc_p5_s*.log.
+
+CHECK (optional, on a GPU node): python tests/test_bucket.py   -> prints "OK" (eval margins identical, gradients equal to 1e-5)
