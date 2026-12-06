@@ -1,0 +1,19 @@
+FULL-SCALE PIPELINE TIMING (official-split clean pool: 128,592 pairs, 20% budget k = 25,718). One job, one node, every stage timed.
+Stages: tokenize (our C++ at 1 thread and all threads vs Python HuggingFace) -> embed (our CUDA MiniLM fp32 and TF32 vs PyTorch fp32/TF32/fp16) -> features -> k-center (CUDA v2 warm vs optimised CPU, picks compared).
+Not in this job: reward-model training (we use the measured 20% run, 2,151 s) and the C++ parse/split step (measured earlier: 2.3-2.6 s vs 16.0 s Python).
+Expected: about 15-25 min of compute (queue wait is the risk). Tested on a laptop at N = 2000 only; it has not been run on CARC yet, so report any error text.
+
+1) setup (once; needs a conda env "ee451-pilot" with torch + transformers + numpy)
+   scp full_bundle.tgz <netid>@discovery.usc.edu:~
+   mkdir -p ~/ee451-diverse && cd ~/ee451-diverse && tar xzf ../full_bundle.tgz && sed -i 's/\r$//' slurm/*.sbatch && mkdir -p slurm/logs
+   sed -i 's/^#SBATCH --account=.*/#SBATCH --account=YOUR_ACCOUNT/' slurm/fullscale.sbatch
+
+2) smoke test first (about 3 min, catches typos before a long queue wait):
+   N=2000 sbatch --time=00:20:00 slurm/fullscale.sbatch
+   then: tail -25 slurm/logs/fullscale_<jobid>.out    (should end with the stage timings and DONE)
+
+3) the real run (A40; try --gres=gpu:a100:1 or l40s if A40 is busy; the GPU name is in the log, we label results with it):
+   sbatch --gres=gpu:a40:1 slurm/fullscale.sbatch
+   Optional: RUN_CPU=0 sbatch ... skips the optimised-CPU k-center run (the slowest part) if time is short.
+
+4) send back: slurm/logs/fullscale_<jobid>.out and results_fullscale/timings_<jobid>.csv   (the log has the per-config PyTorch embedding times and the k-center "Time:" lines)
