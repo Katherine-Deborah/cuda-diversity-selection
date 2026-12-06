@@ -1,0 +1,6 @@
+impl,N,k,rep,identical
+v2cold_b256,128592,25718,1,TRUE
+cpu_opt16,128592,25718,1,TRUE
+cpu_opt16,128592,25718,2,TRUE
+cpu_opt16,128592,25718,3,TRUE
+cpu_opt8,128592,25718,1,TRUE

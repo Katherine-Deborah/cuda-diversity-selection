@@ -1,0 +1,11 @@
+          impl      N     k   median_s      min_s      max_s     GB/s  %A40peak
+     cpu_opt16 128592 25718   193.4430   154.4890   200.6530     78.8     11.3%
+      cpu_opt8 128592 25718   235.3980   235.3980   235.3980     64.7      9.3%
+   v2cold_b256 128592 25718    29.8976    29.8972    29.8988    509.7     73.2%
+   v2warm_b256 128592 25718    29.7149    29.7088    29.7280    512.8     73.7%
+
+=== best warm CUDA v2 vs best optimized CPU (medians) ===
+N=128592  cpu_opt16=193.4430s  v2warm_b256=29.7149s  speedup=6.51x
+
+=== correctness ===
+{'TRUE': 5}

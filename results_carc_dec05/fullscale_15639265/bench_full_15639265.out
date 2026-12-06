@@ -1,0 +1,48 @@
+=== HARDWARE ===
+b11-09.hpc.usc.edu
+GPU 0: NVIDIA A40 (UUID: GPU-d2a0859f-b0bf-8def-7a88-f2767adf07cb)
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Byte Order:          Little Endian
+CPU(s):              32
+On-line CPU(s) list: 0-31
+Thread(s) per core:  1
+Core(s) per socket:  16
+Socket(s):           2
+NUMA node(s):        2
+Vendor ID:           AuthenticAMD
+CPU family:          25
+Model:               1
+Model name:          AMD EPYC 7313 16-Core Processor
+Stepping:            1
+CPU MHz:             2994.451
+BogoMIPS:            5988.90
+Virtualization:      AMD-V
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            512K
+L3 cache:            32768K
+NUMA node0 CPU(s):   0-15
+NUMA node1 CPU(s):   16-31
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 invpcid_single hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr wbnoinvd amd_ppin brs arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca
+8ef88990e2a06a2bfa93cead844b9770fb18f861
+=== COMPILING ===
+=== CUDA V2 (GPU first, so we always get these) ===
+v2warm_b256 rep=1 time=29.728
+v2cold_b256 rep=1 time=29.8988
+v2warm_b256 rep=2 time=29.7149
+v2cold_b256 rep=2 time=29.8972
+v2warm_b256 rep=3 time=29.7088
+v2cold_b256 rep=3 time=29.8976
+IDENTICAL: picks_v2cold_b256_1.txt vs picks_v2warm_b256_1.txt
+=== OPTIMIZED CPU, 16 threads ===
+cpu_opt16 rep=1 time=154.489
+IDENTICAL: picks_cpu_opt16_1.txt vs picks_v2warm_b256_1.txt
+cpu_opt16 rep=2 time=200.653
+IDENTICAL: picks_cpu_opt16_2.txt vs picks_v2warm_b256_1.txt
+cpu_opt16 rep=3 time=193.443
+IDENTICAL: picks_cpu_opt16_3.txt vs picks_v2warm_b256_1.txt
+=== OPTIMIZED CPU, 8 threads (one run, last in case time runs short) ===
+cpu_opt8 rep=1 time=235.398
+IDENTICAL: picks_cpu_opt8_1.txt vs picks_v2warm_b256_1.txt
+=== COMPLETED ===

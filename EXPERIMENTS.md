@@ -93,3 +93,10 @@ Test = official Anthropic test (8,552 pairs). Epoch chosen by val accuracy, neve
 | DistilBERT CUDA forward on a laptop (2,048 pairs) | ours 42 vs sorted PyTorch 47 pairs/s | `results_rm/laptop_distil_*.log` | DONE |
 | CUDA reward-model backward, AdamW, training loop | Not built | | TODO |
 
+
+## CARC A40 runs (Surpreet, Dec 5)
+- Job 15629183 (b11-09, EPYC 7313 + A40): N=2k-20k, 10% budget, 5 reps. opt-CPU 1-16 thr, CUDA v1, CUDA v2 cold/warm, v2 block sweep 32-1024. 320/320 picks identical to scalar. N=20k: v2 warm 0.354 s vs opt-CPU16 2.488 s (7.0x); <=15k only 1.0-1.4x (CPU L3-resident). Cold start adds a constant 0.17 s. v2 at 520 GB/s (75% of peak). Results: results_carc_dec05/a40_15629183/
+- Job 15639265 (b11-09): full scale, clean pool N=128,592, k=25,718. v2 warm 29.71 s vs opt-CPU16 193.4 s median (6.5x); 5/5 picks identical. v2 513 GB/s (74%), CPU 79 GB/s. Results: results_carc_dec05/fullscale_15639265/
+- Job 15629204: coverage on the 20k pool (5%/10%, 5 seeds). k-center max distance -11 to -13%, mean +4 to +6% vs random.
+- Job 15629290: outlier check on the 20k pool. 70% (k=1000) / 56% (k=2000) of k-center picks come from the sparsest 10% of the pool.
+- The optimized CPU vs CUDA v2 comparison on the A40, previously listed as missing, is now done.
