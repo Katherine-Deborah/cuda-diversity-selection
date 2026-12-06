@@ -142,7 +142,7 @@ P("**Analysis.** v1 beat the scalar CPU 4.4x but ran at **0.24x-0.77x of the opt
   "at the official-split 20% scale (N = 128,592, k = 25,718) CUDA v2 takes 139.9 s against 605.6 s for the optimised CPU on the laptop (4.3x, identical picks), and building that order on an A40 took about 35 s.")
 P("**A40 result (Table 2b, run by a teammate).** The warm v2 kernel is only 1.0-1.4x the best optimised CPU up to N = 15,000 and 7.0x at N = 20,000 (0.356 s against 2.49 s with 16 threads; 13x against 4 threads). "
   "The CPU's effective bandwidth falls from 472 GB/s at N = 15,000 to 74 GB/s at N = 20,000, which is consistent with the feature matrix (92 MB) no longer fitting in its cache; we did not test that explanation directly. "
-  "The kernel streams 520 GB/s, 75% of the A40's 696 GB/s peak, and block size does not change the time, so it is memory-bound. The CPU baseline uses 16 threads on this node and 4 on the laptop, so the two speedups are not directly comparable.")
+  "The kernel streams 520 GB/s, 75% of the A40's 696 GB/s peak, and block size does not change the time, so it is memory-bound. The CPU baseline uses 16 threads on this node and 4 on the laptop, so the two speedups are not directly comparable. A separate run of the same kernels on a second A40 node (EPYC 7282 host, 3 runs per size, 2 at N = 20,000) reproduced the warm v2 times to within 3% (0.357 s at N = 20,000, 0.110 s at 10,000) with identical picks at every size.")
 
 H2("5.2 Embedding forward pass (A40)")
 table([["20,000 pairs (60,000 texts)", "fp32 b64", "fp32 b256", "TF32 b64", "TF32 b256", "fp16 b64", "fp16 b256"],
