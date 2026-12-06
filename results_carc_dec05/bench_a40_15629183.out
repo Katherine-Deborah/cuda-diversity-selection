@@ -1,0 +1,375 @@
+=== HARDWARE ===
+b11-09.hpc.usc.edu
+GPU 0: NVIDIA A40 (UUID: GPU-d2a0859f-b0bf-8def-7a88-f2767adf07cb)
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Byte Order:          Little Endian
+CPU(s):              32
+On-line CPU(s) list: 0-31
+Thread(s) per core:  1
+Core(s) per socket:  16
+Socket(s):           2
+NUMA node(s):        2
+Vendor ID:           AuthenticAMD
+CPU family:          25
+Model:               1
+Model name:          AMD EPYC 7313 16-Core Processor
+Stepping:            1
+CPU MHz:             2994.451
+BogoMIPS:            5988.90
+Virtualization:      AMD-V
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            512K
+L3 cache:            32768K
+NUMA node0 CPU(s):   0-15
+NUMA node1 CPU(s):   16-31
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 invpcid_single hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr wbnoinvd amd_ppin brs arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca
+gcc (GCC) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2024 NVIDIA Corporation
+Built on Tue_Oct_29_23:50:19_PDT_2024
+Cuda compilation tools, release 12.6, V12.6.85
+Build cuda_12.6.r12.6/compiler.35059454_0
+8d8f2caaf4862214ce33fc66951a48ee7960a132
+=== COMPILING ===
+=== SCALABILITY AND CPU THREAD SWEEP ===
+scalar N=2000 k=200 rep=1 time=0.364131
+cpu_opt1 N=2000 k=200 rep=1 time=0.0380883
+cpu_opt2 N=2000 k=200 rep=1 time=0.0214349
+cpu_opt4 N=2000 k=200 rep=1 time=0.0193641
+cpu_opt8 N=2000 k=200 rep=1 time=0.0209584
+cpu_opt16 N=2000 k=200 rep=1 time=0.0253907
+v1_b32 N=2000 k=200 rep=1 time=0.286534
+v2cold_b32 N=2000 k=200 rep=1 time=0.193216
+v2warm_b32 N=2000 k=200 rep=1 time=0.0153642
+v1_b256 N=2000 k=200 rep=1 time=0.220243
+v2cold_b256 N=2000 k=200 rep=1 time=0.186122
+v2warm_b256 N=2000 k=200 rep=1 time=0.017045
+scalar N=2000 k=200 rep=2 time=0.364249
+cpu_opt1 N=2000 k=200 rep=2 time=0.0375653
+cpu_opt2 N=2000 k=200 rep=2 time=0.0205289
+cpu_opt4 N=2000 k=200 rep=2 time=0.0203379
+cpu_opt8 N=2000 k=200 rep=2 time=0.0204172
+cpu_opt16 N=2000 k=200 rep=2 time=0.0243223
+v1_b32 N=2000 k=200 rep=2 time=0.192396
+v2cold_b32 N=2000 k=200 rep=2 time=0.195607
+v2warm_b32 N=2000 k=200 rep=2 time=0.0153823
+v1_b256 N=2000 k=200 rep=2 time=0.210016
+v2cold_b256 N=2000 k=200 rep=2 time=0.18842
+v2warm_b256 N=2000 k=200 rep=2 time=0.0170297
+scalar N=2000 k=200 rep=3 time=0.364318
+cpu_opt1 N=2000 k=200 rep=3 time=0.0372861
+cpu_opt2 N=2000 k=200 rep=3 time=0.0215329
+cpu_opt4 N=2000 k=200 rep=3 time=0.0196771
+cpu_opt8 N=2000 k=200 rep=3 time=0.021216
+cpu_opt16 N=2000 k=200 rep=3 time=0.0251057
+v1_b32 N=2000 k=200 rep=3 time=0.187979
+v2cold_b32 N=2000 k=200 rep=3 time=0.189577
+v2warm_b32 N=2000 k=200 rep=3 time=0.0165628
+v1_b256 N=2000 k=200 rep=3 time=0.217385
+v2cold_b256 N=2000 k=200 rep=3 time=0.181106
+v2warm_b256 N=2000 k=200 rep=3 time=0.0157858
+scalar N=2000 k=200 rep=4 time=0.363921
+cpu_opt1 N=2000 k=200 rep=4 time=0.0383674
+cpu_opt2 N=2000 k=200 rep=4 time=0.0206751
+cpu_opt4 N=2000 k=200 rep=4 time=0.0206786
+cpu_opt8 N=2000 k=200 rep=4 time=0.0202997
+cpu_opt16 N=2000 k=200 rep=4 time=0.0246897
+v1_b32 N=2000 k=200 rep=4 time=0.195871
+v2cold_b32 N=2000 k=200 rep=4 time=0.185913
+v2warm_b32 N=2000 k=200 rep=4 time=0.0165954
+v1_b256 N=2000 k=200 rep=4 time=0.21803
+v2cold_b256 N=2000 k=200 rep=4 time=0.195534
+v2warm_b256 N=2000 k=200 rep=4 time=0.0169894
+scalar N=2000 k=200 rep=5 time=0.364208
+cpu_opt1 N=2000 k=200 rep=5 time=0.0373699
+cpu_opt2 N=2000 k=200 rep=5 time=0.0204496
+cpu_opt4 N=2000 k=200 rep=5 time=0.0198897
+cpu_opt8 N=2000 k=200 rep=5 time=0.0200952
+cpu_opt16 N=2000 k=200 rep=5 time=0.0255679
+v1_b32 N=2000 k=200 rep=5 time=0.201871
+v2cold_b32 N=2000 k=200 rep=5 time=0.178629
+v2warm_b32 N=2000 k=200 rep=5 time=0.0153771
+v1_b256 N=2000 k=200 rep=5 time=0.220582
+v2cold_b256 N=2000 k=200 rep=5 time=0.188736
+v2warm_b256 N=2000 k=200 rep=5 time=0.0169285
+scalar N=5000 k=500 rep=1 time=2.27635
+cpu_opt1 N=5000 k=500 rep=1 time=0.223992
+cpu_opt2 N=5000 k=500 rep=1 time=0.139004
+cpu_opt4 N=5000 k=500 rep=1 time=0.09547
+cpu_opt8 N=5000 k=500 rep=1 time=0.0593614
+cpu_opt16 N=5000 k=500 rep=1 time=0.0577111
+v1_b32 N=5000 k=500 rep=1 time=0.254373
+v2cold_b32 N=5000 k=500 rep=1 time=0.212162
+v2warm_b32 N=5000 k=500 rep=1 time=0.0412491
+v1_b256 N=5000 k=500 rep=1 time=0.286152
+v2cold_b256 N=5000 k=500 rep=1 time=0.216398
+v2warm_b256 N=5000 k=500 rep=1 time=0.044827
+scalar N=5000 k=500 rep=2 time=2.27587
+cpu_opt1 N=5000 k=500 rep=2 time=0.221911
+cpu_opt2 N=5000 k=500 rep=2 time=0.139277
+cpu_opt4 N=5000 k=500 rep=2 time=0.0958448
+cpu_opt8 N=5000 k=500 rep=2 time=0.0573028
+cpu_opt16 N=5000 k=500 rep=2 time=0.0659005
+v1_b32 N=5000 k=500 rep=2 time=0.252047
+v2cold_b32 N=5000 k=500 rep=2 time=0.211597
+v2warm_b32 N=5000 k=500 rep=2 time=0.0445105
+v1_b256 N=5000 k=500 rep=2 time=0.266095
+v2cold_b256 N=5000 k=500 rep=2 time=0.198888
+v2warm_b256 N=5000 k=500 rep=2 time=0.0419211
+scalar N=5000 k=500 rep=3 time=2.27543
+cpu_opt1 N=5000 k=500 rep=3 time=0.225884
+cpu_opt2 N=5000 k=500 rep=3 time=0.139257
+cpu_opt4 N=5000 k=500 rep=3 time=0.0959735
+cpu_opt8 N=5000 k=500 rep=3 time=0.0598207
+cpu_opt16 N=5000 k=500 rep=3 time=0.0660859
+v1_b32 N=5000 k=500 rep=3 time=0.242373
+v2cold_b32 N=5000 k=500 rep=3 time=0.216703
+v2warm_b32 N=5000 k=500 rep=3 time=0.0444808
+v1_b256 N=5000 k=500 rep=3 time=0.274627
+v2cold_b256 N=5000 k=500 rep=3 time=0.211213
+v2warm_b256 N=5000 k=500 rep=3 time=0.044882
+scalar N=5000 k=500 rep=4 time=2.27683
+cpu_opt1 N=5000 k=500 rep=4 time=0.223946
+cpu_opt2 N=5000 k=500 rep=4 time=0.13864
+cpu_opt4 N=5000 k=500 rep=4 time=0.0956869
+cpu_opt8 N=5000 k=500 rep=4 time=0.058253
+cpu_opt16 N=5000 k=500 rep=4 time=0.0674585
+v1_b32 N=5000 k=500 rep=4 time=0.251644
+v2cold_b32 N=5000 k=500 rep=4 time=0.211852
+v2warm_b32 N=5000 k=500 rep=4 time=0.0443058
+v1_b256 N=5000 k=500 rep=4 time=0.287796
+v2cold_b256 N=5000 k=500 rep=4 time=0.218684
+v2warm_b256 N=5000 k=500 rep=4 time=0.0424315
+scalar N=5000 k=500 rep=5 time=2.27386
+cpu_opt1 N=5000 k=500 rep=5 time=0.222812
+cpu_opt2 N=5000 k=500 rep=5 time=0.138123
+cpu_opt4 N=5000 k=500 rep=5 time=0.0957493
+cpu_opt8 N=5000 k=500 rep=5 time=0.0580177
+cpu_opt16 N=5000 k=500 rep=5 time=0.0745782
+v1_b32 N=5000 k=500 rep=5 time=0.255413
+v2cold_b32 N=5000 k=500 rep=5 time=0.218089
+v2warm_b32 N=5000 k=500 rep=5 time=0.042018
+v1_b256 N=5000 k=500 rep=5 time=0.286599
+v2cold_b256 N=5000 k=500 rep=5 time=0.21548
+v2warm_b256 N=5000 k=500 rep=5 time=0.0418788
+scalar N=10000 k=1000 rep=1 time=9.16121
+cpu_opt1 N=10000 k=1000 rep=1 time=1.80356
+cpu_opt2 N=10000 k=1000 rep=1 time=0.962535
+cpu_opt4 N=10000 k=1000 rep=1 time=0.663523
+cpu_opt8 N=10000 k=1000 rep=1 time=0.299267
+cpu_opt16 N=10000 k=1000 rep=1 time=0.115559
+v1_b32 N=10000 k=1000 rep=1 time=0.430315
+v2cold_b32 N=10000 k=1000 rep=1 time=0.263769
+v2warm_b32 N=10000 k=1000 rep=1 time=0.108243
+v1_b256 N=10000 k=1000 rep=1 time=0.379176
+v2cold_b256 N=10000 k=1000 rep=1 time=0.27864
+v2warm_b256 N=10000 k=1000 rep=1 time=0.10849
+scalar N=10000 k=1000 rep=2 time=9.17152
+cpu_opt1 N=10000 k=1000 rep=2 time=1.95849
+cpu_opt2 N=10000 k=1000 rep=2 time=0.960855
+cpu_opt4 N=10000 k=1000 rep=2 time=0.669039
+cpu_opt8 N=10000 k=1000 rep=2 time=0.297825
+cpu_opt16 N=10000 k=1000 rep=2 time=0.116457
+v1_b32 N=10000 k=1000 rep=2 time=0.356513
+v2cold_b32 N=10000 k=1000 rep=2 time=0.287904
+v2warm_b32 N=10000 k=1000 rep=2 time=0.108209
+v1_b256 N=10000 k=1000 rep=2 time=0.423096
+v2cold_b256 N=10000 k=1000 rep=2 time=0.307943
+v2warm_b256 N=10000 k=1000 rep=2 time=0.112118
+scalar N=10000 k=1000 rep=3 time=9.1643
+cpu_opt1 N=10000 k=1000 rep=3 time=1.7777
+cpu_opt2 N=10000 k=1000 rep=3 time=0.957119
+cpu_opt4 N=10000 k=1000 rep=3 time=0.666901
+cpu_opt8 N=10000 k=1000 rep=3 time=0.292861
+cpu_opt16 N=10000 k=1000 rep=3 time=0.148797
+v1_b32 N=10000 k=1000 rep=3 time=0.360386
+v2cold_b32 N=10000 k=1000 rep=3 time=0.273128
+v2warm_b32 N=10000 k=1000 rep=3 time=0.113485
+v1_b256 N=10000 k=1000 rep=3 time=0.395027
+v2cold_b256 N=10000 k=1000 rep=3 time=0.274838
+v2warm_b256 N=10000 k=1000 rep=3 time=0.113896
+scalar N=10000 k=1000 rep=4 time=9.14369
+cpu_opt1 N=10000 k=1000 rep=4 time=1.96003
+cpu_opt2 N=10000 k=1000 rep=4 time=0.976227
+cpu_opt4 N=10000 k=1000 rep=4 time=0.667294
+cpu_opt8 N=10000 k=1000 rep=4 time=0.298388
+cpu_opt16 N=10000 k=1000 rep=4 time=0.149116
+v1_b32 N=10000 k=1000 rep=4 time=0.359071
+v2cold_b32 N=10000 k=1000 rep=4 time=0.283113
+v2warm_b32 N=10000 k=1000 rep=4 time=0.108086
+v1_b256 N=10000 k=1000 rep=4 time=0.405003
+v2cold_b256 N=10000 k=1000 rep=4 time=0.288915
+v2warm_b256 N=10000 k=1000 rep=4 time=0.140742
+scalar N=10000 k=1000 rep=5 time=9.18329
+cpu_opt1 N=10000 k=1000 rep=5 time=1.79804
+cpu_opt2 N=10000 k=1000 rep=5 time=0.967741
+cpu_opt4 N=10000 k=1000 rep=5 time=1.1167
+cpu_opt8 N=10000 k=1000 rep=5 time=0.319849
+cpu_opt16 N=10000 k=1000 rep=5 time=0.143825
+v1_b32 N=10000 k=1000 rep=5 time=0.378341
+v2cold_b32 N=10000 k=1000 rep=5 time=0.279802
+v2warm_b32 N=10000 k=1000 rep=5 time=0.111966
+v1_b256 N=10000 k=1000 rep=5 time=0.395855
+v2cold_b256 N=10000 k=1000 rep=5 time=0.278953
+v2warm_b256 N=10000 k=1000 rep=5 time=0.11229
+scalar N=15000 k=1500 rep=1 time=20.6984
+cpu_opt1 N=15000 k=1500 rep=1 time=4.03029
+cpu_opt2 N=15000 k=1500 rep=1 time=3.09202
+cpu_opt4 N=15000 k=1500 rep=1 time=2.26551
+cpu_opt8 N=15000 k=1500 rep=1 time=1.05592
+cpu_opt16 N=15000 k=1500 rep=1 time=0.228761
+v1_b32 N=15000 k=1500 rep=1 time=0.621334
+v2cold_b32 N=15000 k=1500 rep=1 time=0.391675
+v2warm_b32 N=15000 k=1500 rep=1 time=0.218026
+v1_b256 N=15000 k=1500 rep=1 time=0.533632
+v2cold_b256 N=15000 k=1500 rep=1 time=0.390174
+v2warm_b256 N=15000 k=1500 rep=1 time=0.219823
+scalar N=15000 k=1500 rep=2 time=20.7593
+cpu_opt1 N=15000 k=1500 rep=2 time=3.89763
+cpu_opt2 N=15000 k=1500 rep=2 time=3.1873
+cpu_opt4 N=15000 k=1500 rep=2 time=2.21685
+cpu_opt8 N=15000 k=1500 rep=2 time=1.09691
+cpu_opt16 N=15000 k=1500 rep=2 time=0.274167
+v1_b32 N=15000 k=1500 rep=2 time=0.612411
+v2cold_b32 N=15000 k=1500 rep=2 time=0.387827
+v2warm_b32 N=15000 k=1500 rep=2 time=0.222574
+v1_b256 N=15000 k=1500 rep=2 time=0.520759
+v2cold_b256 N=15000 k=1500 rep=2 time=0.376903
+v2warm_b256 N=15000 k=1500 rep=2 time=0.218846
+scalar N=15000 k=1500 rep=3 time=20.6834
+cpu_opt1 N=15000 k=1500 rep=3 time=3.86665
+cpu_opt2 N=15000 k=1500 rep=3 time=2.7261
+cpu_opt4 N=15000 k=1500 rep=3 time=2.15161
+cpu_opt8 N=15000 k=1500 rep=3 time=0.991837
+cpu_opt16 N=15000 k=1500 rep=3 time=0.219856
+v1_b32 N=15000 k=1500 rep=3 time=0.641935
+v2cold_b32 N=15000 k=1500 rep=3 time=0.394126
+v2warm_b32 N=15000 k=1500 rep=3 time=0.22356
+v1_b256 N=15000 k=1500 rep=3 time=0.539325
+v2cold_b256 N=15000 k=1500 rep=3 time=0.390794
+v2warm_b256 N=15000 k=1500 rep=3 time=0.224945
+scalar N=15000 k=1500 rep=4 time=20.6644
+cpu_opt1 N=15000 k=1500 rep=4 time=3.93259
+cpu_opt2 N=15000 k=1500 rep=4 time=2.77779
+cpu_opt4 N=15000 k=1500 rep=4 time=2.17313
+cpu_opt8 N=15000 k=1500 rep=4 time=0.996398
+cpu_opt16 N=15000 k=1500 rep=4 time=0.176161
+v1_b32 N=15000 k=1500 rep=4 time=0.617969
+v2cold_b32 N=15000 k=1500 rep=4 time=0.395223
+v2warm_b32 N=15000 k=1500 rep=4 time=0.218171
+v1_b256 N=15000 k=1500 rep=4 time=0.550554
+v2cold_b256 N=15000 k=1500 rep=4 time=0.403462
+v2warm_b256 N=15000 k=1500 rep=4 time=0.218631
+scalar N=15000 k=1500 rep=5 time=20.7997
+cpu_opt1 N=15000 k=1500 rep=5 time=3.99335
+cpu_opt2 N=15000 k=1500 rep=5 time=2.77635
+cpu_opt4 N=15000 k=1500 rep=5 time=2.18069
+cpu_opt8 N=15000 k=1500 rep=5 time=1.04179
+cpu_opt16 N=15000 k=1500 rep=5 time=0.196087
+v1_b32 N=15000 k=1500 rep=5 time=0.615695
+v2cold_b32 N=15000 k=1500 rep=5 time=0.38908
+v2warm_b32 N=15000 k=1500 rep=5 time=0.219774
+v1_b256 N=15000 k=1500 rep=5 time=0.536332
+v2cold_b256 N=15000 k=1500 rep=5 time=0.381384
+v2warm_b256 N=15000 k=1500 rep=5 time=0.225526
+scalar N=20000 k=2000 rep=1 time=36.811
+cpu_opt1 N=20000 k=2000 rep=1 time=7.2054
+cpu_opt2 N=20000 k=2000 rep=1 time=5.64169
+cpu_opt4 N=20000 k=2000 rep=1 time=4.67288
+cpu_opt8 N=20000 k=2000 rep=1 time=3.89422
+cpu_opt16 N=20000 k=2000 rep=1 time=2.48844
+v1_b32 N=20000 k=2000 rep=1 time=0.876586
+v2cold_b32 N=20000 k=2000 rep=1 time=0.547352
+v2warm_b32 N=20000 k=2000 rep=1 time=0.356619
+v1_b256 N=20000 k=2000 rep=1 time=0.779602
+v2cold_b256 N=20000 k=2000 rep=1 time=0.537059
+v2warm_b256 N=20000 k=2000 rep=1 time=0.363041
+scalar N=20000 k=2000 rep=2 time=36.7623
+cpu_opt1 N=20000 k=2000 rep=2 time=6.9142
+cpu_opt2 N=20000 k=2000 rep=2 time=5.51313
+cpu_opt4 N=20000 k=2000 rep=2 time=4.63504
+cpu_opt8 N=20000 k=2000 rep=2 time=3.82274
+cpu_opt16 N=20000 k=2000 rep=2 time=2.5437
+v1_b32 N=20000 k=2000 rep=2 time=0.848549
+v2cold_b32 N=20000 k=2000 rep=2 time=0.529762
+v2warm_b32 N=20000 k=2000 rep=2 time=0.371984
+v1_b256 N=20000 k=2000 rep=2 time=0.807034
+v2cold_b256 N=20000 k=2000 rep=2 time=0.527603
+v2warm_b256 N=20000 k=2000 rep=2 time=0.354029
+scalar N=20000 k=2000 rep=3 time=37.0199
+cpu_opt1 N=20000 k=2000 rep=3 time=6.92387
+cpu_opt2 N=20000 k=2000 rep=3 time=5.5024
+cpu_opt4 N=20000 k=2000 rep=3 time=4.63374
+cpu_opt8 N=20000 k=2000 rep=3 time=3.85261
+cpu_opt16 N=20000 k=2000 rep=3 time=2.48583
+v1_b32 N=20000 k=2000 rep=3 time=0.862857
+v2cold_b32 N=20000 k=2000 rep=3 time=0.527945
+v2warm_b32 N=20000 k=2000 rep=3 time=0.355781
+v1_b256 N=20000 k=2000 rep=3 time=0.78763
+v2cold_b256 N=20000 k=2000 rep=3 time=0.528739
+v2warm_b256 N=20000 k=2000 rep=3 time=0.353784
+scalar N=20000 k=2000 rep=4 time=36.7076
+cpu_opt1 N=20000 k=2000 rep=4 time=6.91134
+cpu_opt2 N=20000 k=2000 rep=4 time=5.63838
+cpu_opt4 N=20000 k=2000 rep=4 time=4.71555
+cpu_opt8 N=20000 k=2000 rep=4 time=3.76716
+cpu_opt16 N=20000 k=2000 rep=4 time=2.43521
+v1_b32 N=20000 k=2000 rep=4 time=0.848972
+v2cold_b32 N=20000 k=2000 rep=4 time=0.509709
+v2warm_b32 N=20000 k=2000 rep=4 time=0.355061
+v1_b256 N=20000 k=2000 rep=4 time=0.754301
+v2cold_b256 N=20000 k=2000 rep=4 time=0.512745
+v2warm_b256 N=20000 k=2000 rep=4 time=0.355578
+scalar N=20000 k=2000 rep=5 time=36.706
+cpu_opt1 N=20000 k=2000 rep=5 time=6.93989
+cpu_opt2 N=20000 k=2000 rep=5 time=5.56593
+cpu_opt4 N=20000 k=2000 rep=5 time=4.62332
+cpu_opt8 N=20000 k=2000 rep=5 time=3.90779
+cpu_opt16 N=20000 k=2000 rep=5 time=2.50415
+v1_b32 N=20000 k=2000 rep=5 time=0.88052
+v2cold_b32 N=20000 k=2000 rep=5 time=0.541038
+v2warm_b32 N=20000 k=2000 rep=5 time=0.356423
+v1_b256 N=20000 k=2000 rep=5 time=0.767844
+v2cold_b256 N=20000 k=2000 rep=5 time=0.522711
+v2warm_b256 N=20000 k=2000 rep=5 time=0.355725
+=== CUDA V2 BLOCK SIZE SWEEP (warm) ===
+v2warm_b64 N=20000 k=2000 rep=1 time=0.355436
+v2warm_b64 N=20000 k=2000 rep=2 time=0.355917
+v2warm_b64 N=20000 k=2000 rep=3 time=0.354734
+v2warm_b64 N=20000 k=2000 rep=4 time=0.356528
+v2warm_b64 N=20000 k=2000 rep=5 time=0.355759
+v2warm_b128 N=20000 k=2000 rep=1 time=0.355415
+v2warm_b128 N=20000 k=2000 rep=2 time=0.354912
+v2warm_b128 N=20000 k=2000 rep=3 time=0.355758
+v2warm_b128 N=20000 k=2000 rep=4 time=0.359609
+v2warm_b128 N=20000 k=2000 rep=5 time=0.354373
+v2warm_b512 N=20000 k=2000 rep=1 time=0.354079
+v2warm_b512 N=20000 k=2000 rep=2 time=0.353371
+v2warm_b512 N=20000 k=2000 rep=3 time=0.356748
+v2warm_b512 N=20000 k=2000 rep=4 time=0.353462
+v2warm_b512 N=20000 k=2000 rep=5 time=0.353594
+v2warm_b1024 N=20000 k=2000 rep=1 time=0.354349
+v2warm_b1024 N=20000 k=2000 rep=2 time=0.355236
+v2warm_b1024 N=20000 k=2000 rep=3 time=0.358579
+v2warm_b1024 N=20000 k=2000 rep=4 time=0.354075
+v2warm_b1024 N=20000 k=2000 rep=5 time=0.354283
+=== KERNEL PROFILING ===
+N=10000 D=1152, one round, mean of 100 repeats; update kernel streams 46.1 MB
+variant                               H2D(us) update(us) reduce(us)    D2H(us)  merge(us) | round(us)  update GB/s
+v1 original, 256 threads/block           16.1      183.6        3.2       13.4        0.0 |     216.5        250.9
+v1 original, 32 threads/block            14.9      132.8        2.9       14.3        0.2 |     165.1        347.0
+v2 coalesced+GPU loop, 256 thr/blk          0       97.1        3.0          0          0 |     102.7        474.6   (gather 2.1 us)
+v2 coalesced+GPU loop, 32 thr/blk           0       96.7        3.0          0          0 |     102.7        476.3   (gather 2.1 us)
+N=20000 D=1152, one round, mean of 100 repeats; update kernel streams 92.2 MB
+variant                               H2D(us) update(us) reduce(us)    D2H(us)  merge(us) | round(us)  update GB/s
+v1 original, 256 threads/block           18.4      256.5        3.3       14.0        0.0 |     292.2        359.4
+v1 original, 32 threads/block            18.5      247.8        3.1       14.1        0.4 |     283.9        371.9
+v2 coalesced+GPU loop, 256 thr/blk          0      167.1        3.0          0          0 |     173.0        551.6   (gather 2.2 us)
+v2 coalesced+GPU loop, 32 thr/blk           0      172.4        3.0          0          0 |     173.2        534.5   (gather 2.2 us)
+=== COMPLETED ===
