@@ -64,7 +64,7 @@ p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; runs(p, "Code: g
 
 P("**Abstract.** Reward models for RLHF are trained on human preference pairs. We ask two questions: can a small, diverse subset chosen by greedy k-center selection replace a larger random sample, and how much of the pipeline that produces and uses the subset can be parallelised on a GPU? "
   "We implemented in C/CUDA (i) the k-center selection kernel, (ii) a fused-attention MiniLM forward pass for embedding, and (iii) a DistilBERT reward-model forward pass for evaluation, and we profiled the reward-model training step. "
-  "On an NVIDIA A40 our embedding is 1.37-1.51x faster than PyTorch at equal precision (fp32, TF32) but slower than PyTorch fp16; the k-center kernel is 28x faster than a scalar CPU and 4.9x faster than an AVX2+OpenMP CPU with identical picks. "
+  "On an NVIDIA A40 our embedding is 1.37-1.51x faster than PyTorch at equal precision (fp32, TF32) but slower than PyTorch fp16; the k-center kernel is 28x faster than a scalar CPU and 4.9x faster than an AVX2+OpenMP CPU with identical picks (laptop, N = 20,000); on an A40 it is 7.0x faster than a 16-thread CPU at N = 20,000 but only 1.0-1.4x at smaller N. "
   "The accuracy hypothesis gives a negative result: on the official HH-RLHF test split, k-center is at or below a source-matched random baseline at 5%, 10% and 20% budgets. "
   "Our DistilBERT scoring forward pass ties length-sorted PyTorch on an L40S (0.94-1.17x) and is 1.6x faster than the current scoring path; the reward-model backward pass and training step are profiled but not parallelised. [[TODO: final read of the abstract]]")
 
@@ -190,8 +190,16 @@ table([["Budget (clean pool)", "Pairs", "Source-matched random (3 seeds)", "K-ce
 fig("report/figs/fig6_accuracy.png", 3.4, "Figure 6. K-center is at or below source-matched random at every budget, and below every random seed at 5% and 10%.")
 P("**Result.** H2 is not supported: k-center is at or below the fair random baseline at all three budgets. The best validation epoch is epoch 2 in 11 of 12 runs, so more epochs overfit (epoch 4 is about one point lower). "
   "In the earlier pilot on our own re-split (2,000 of 20,000 pairs, 5 seeds) k-center lost by 1.42 points [-2.66, -0.19] and 0 of 5 seeds. "
-  "Our interpretation, not a tested mechanism: farthest-first spreads over unusual and noisy pairs and under-selects harmless pairs. "
+  "Farthest-first spreads over unusual pairs and under-selects harmless pairs (the second part is an earlier observation we did not re-measure); the coverage check below tests the first part. "
   "**Dropout check:** random 5% with dropout off scores 54.43 +- 0.59 (3 seeds) versus 54.89 +- 0.15 with dropout on: 0.46 points lower, within noise (about 1.3 standard errors) but not proven equal. We did not repeat it at 10%: the check only matters for a CUDA training step without dropout, which we did not build.")
+
+table([["Budget on the 20k pool", "Measure", "K-center", "Random (5 seeds, mean)", "K-center vs random"],
+       ["5% (k = 1,000)", "max nearest-centre distance", "1.128", "1.269", "-11.2%"], ["", "mean distance", "0.986", "0.930", "+6.0%"], ["", "95th percentile", "1.102", "1.091", "+1.0%"], ["", "picks in sparsest 10% of pool", "70.3%", "about 10%", "7.0x"],
+       ["10% (k = 2,000)", "max nearest-centre distance", "1.077", "1.241", "-13.3%"], ["", "mean distance", "0.895", "0.859", "+4.1%"], ["", "95th percentile", "1.058", "1.066", "-0.7%"], ["", "picks in sparsest 10% of pool", "56.0%", "about 10%", "5.6x"]],
+      widths=[1.3, 2.0, 0.9, 1.4, 1.1], caption="Table 8b. Coverage and outlier check of the k-center picks on the 20,000-pair pool (distance from every pool point to its nearest selected point, in the unit-normalised 1,152-d feature space; 'sparsest' = points with the largest distance to their nearest neighbour in the pool).")
+P("**Why k-center does not help (coverage check, 20k pool).** K-center does what it optimises: it cuts the worst-case distance to a selected point by 11-13%. But it makes the average point 4-6% farther from the selection than random does, and the 95th percentile is about the same. "
+  "70% (k = 1,000) and 56% (k = 2,000) of its picks come from the sparsest 10% of the pool, 5.6-7x the random rate, while random subsets match the pool's distribution. So the budget goes to atypical points, not typical ones, which is consistent with k-center being no better than random on accuracy. "
+  "Limits: this was measured on the 20,000-pair pool (k = 1,000 and 2,000), not on the 128,592-pair official pool; k-center is deterministic so it has one value per budget; and we did not test whether the atypical points are noisy labels.")
 
 H2("5.6 Bottlenecks and trade-offs")
 B("**K-center:** memory-bound; coalescing fixed the real bottleneck, not the suspected one.")
@@ -201,7 +209,7 @@ B("**Sensitivity:** greedy selection can flip picks on near-ties, so any speedup
 
 # ------------------------------------------------------------------ 6
 H1("6. Conclusions and limitations")
-P("**Findings.** (1) A coalesced CUDA k-center is 28x faster than a scalar CPU and 4.9x faster than an AVX2+OpenMP CPU with identical picks. (2) A fused-attention MiniLM forward is 1.37-1.51x faster than PyTorch at the same precision on an A40, but PyTorch fp16 is 1.5x faster than our best. "
+P("**Findings.** (1) A coalesced CUDA k-center is 28x faster than a scalar CPU and 4.9x faster than an AVX2+OpenMP CPU with identical picks (laptop, N = 20,000); on an A40 it is 7.0x faster than a 16-thread CPU at N = 20,000 and only 1.0-1.4x at N up to 15,000. (2) A fused-attention MiniLM forward is 1.37-1.51x faster than PyTorch at the same precision on an A40, but PyTorch fp16 is 1.5x faster than our best. "
   "(3) In the reward-model step, backward and padding dominate and evaluation is the cheap CUDA target; our DistilBERT scoring forward ties length-sorted PyTorch (0.94-1.17x on an L40S) and is 1.6x faster than the current scoring path, with the gain coming mostly from sorting and TF32. "
   "(4) Selection by k-center does not help reward-model accuracy at 5-20% budgets; it is at or below the fair random baseline.")
 P("**Limitations.** K-center has one seed per budget, so its gaps at 5% and 20% are within a random seed's spread; budgets above 20% and other k-center variants were not run on the official split. "
