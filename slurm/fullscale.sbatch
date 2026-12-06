@@ -18,7 +18,7 @@ export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 OMP_DYNAMIC=FALSE OMP_PROC_
 NT=${SLURM_CPUS_PER_TASK:-8}; export OMP_NUM_THREADS=$NT; RUN_CPU=${RUN_CPU:-1}
 FS=fullscale_data; R=results_fullscale; mkdir -p $FS $R slurm/logs
 JID=${SLURM_JOB_ID:-local}; TL=$R/timings_$JID.csv; echo "stage,seconds" > $TL
-tm() { n=$1; shift; s=$(date +%s.%N); "$@"; rc=$?; e=$(date +%s.%N); awk -v n="$n" -v s="$s" -v e="$e" 'BEGIN{printf "%s,%.3f\n", n, e - s}' >> $TL; return $rc; }
+tm() { local n=$1 t0 t1 rc; shift; t0=$(date +%s.%N); "$@"; rc=$?; t1=$(date +%s.%N); awk -v n="$n" -v s="$t0" -v e="$t1" 'BEGIN{printf "%s,%.3f\n", n, e - s}' >> $TL; return $rc; }
 echo "== hardware"; hostname; nvidia-smi --query-gpu=name,clocks.max.sm --format=csv,noheader; lscpu | grep -E "Model name|^CPU\(s\)"; git rev-parse HEAD 2>/dev/null
 cc=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1 | tr -d .); echo "arch sm_$cc, threads $NT"
 
