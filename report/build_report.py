@@ -132,10 +132,17 @@ H2("5.1 K-center selection kernel")
 table([["N (k = 10%)", "Scalar CPU", "Opt. CPU", "CUDA v1 (256 thr)", "CUDA v2", "v2 vs scalar", "v2 vs opt. CPU"],
        ["2,000", "0.382 s", "0.040 s", "0.167 s", "0.0226 s", "17x", "1.8x"], ["10,000", "9.71 s", "1.60 s", "1.42 s", "0.359 s", "27x", "4.5x"], ["20,000", "39.4 s", "6.87 s", "8.94 s", "1.39 s", "28x", "4.9x"],
        ["135,694", "not measured", "338 s", "537 s", "86 s", "n/a", "3.9x"]], widths=[0.9, 0.9, 0.8, 1.2, 0.8, 0.9, 1.0], caption="Table 2. K-center selection, laptop GTX 1650 Ti, medians, identical picks in every row.")
+table([["N (k = 10%)", "Scalar CPU", "Best opt. CPU (threads)", "CUDA v1", "CUDA v2 cold", "CUDA v2 warm", "v2 warm vs best CPU"],
+       ["2,000", "0.364 s", "0.020 s (4)", "0.218 s", "0.188 s", "0.017 s", "1.2x"], ["10,000", "9.16 s", "0.144 s (16)", "0.396 s", "0.279 s", "0.112 s", "1.3x"],
+       ["15,000", "20.7 s", "0.220 s (16)", "0.536 s", "0.390 s", "0.220 s", "1.0x"], ["20,000", "36.8 s", "2.49 s (16)", "0.780 s", "0.528 s", "0.356 s", "7.0x"]], widths=[0.9, 0.9, 1.1, 0.8, 0.9, 0.9, 1.0],
+      caption="Table 2b. K-center on an A40 (EPYC 7313 host), medians of 5 runs, 256 threads per block; best CPU = fastest of 1, 2, 4, 8, 16 threads. All 320 runs picked identical indices to the scalar CPU. Cold includes CUDA context creation (about 0.17 s); warm excludes it.")
 fig("report/figs/fig2_kcenter.png", 6.7, "Figure 2. (a) Speedup of the optimised kernel grows with N. (b) Why: one round streams 92 MB; v1 reached 23 GB/s because of strided reads, v2's coalesced reads reach 154 GB/s.")
 P("**Analysis.** v1 beat the scalar CPU 4.4x but ran at **0.24x-0.77x of the optimised CPU**, so the baseline changed the conclusion. We first suspected host copies, but the profile showed the distance update is 98% of a round and the copies only 2%; the cause was uncoalesced reads. "
   "Transposing the layout made a round about 6x faster, and 154 GB/s is the most any of our kernels streams on this GPU, so further gains must move fewer bytes (16-bit features, fused rounds) rather than add threads. On the A40 the initial kernel is 45x the scalar CPU (0.86 s vs 38.3 s at N = 20,000, k = 2,000); "
-  "at the official-split 20% scale (N = 128,592, k = 25,718) CUDA v2 takes 139.9 s against 605.6 s for the optimised CPU on the laptop (4.3x, identical picks), and building that order on an A40 took about 35 s. [[TODO: A40 run of the optimised kernel (bench_v2) never returned; run it or state that the optimised-kernel comparison is laptop-only]]")
+  "at the official-split 20% scale (N = 128,592, k = 25,718) CUDA v2 takes 139.9 s against 605.6 s for the optimised CPU on the laptop (4.3x, identical picks), and building that order on an A40 took about 35 s.")
+P("**A40 result (Table 2b, run by a teammate).** The warm v2 kernel is only 1.0-1.4x the best optimised CPU up to N = 15,000 and 7.0x at N = 20,000 (0.356 s against 2.49 s with 16 threads; 13x against 4 threads). "
+  "The CPU's effective bandwidth falls from 472 GB/s at N = 15,000 to 74 GB/s at N = 20,000, which is consistent with the feature matrix (92 MB) no longer fitting in its cache; we did not test that explanation directly. "
+  "The kernel streams 520 GB/s, 75% of the A40's 696 GB/s peak, and block size does not change the time, so it is memory-bound. The CPU baseline uses 16 threads on this node and 4 on the laptop, so the two speedups are not directly comparable.")
 
 H2("5.2 Embedding forward pass (A40)")
 table([["20,000 pairs (60,000 texts)", "fp32 b64", "fp32 b256", "TF32 b64", "TF32 b256", "fp16 b64", "fp16 b256"],
@@ -198,7 +205,7 @@ P("**Findings.** (1) A coalesced CUDA k-center is 28x faster than a scalar CPU a
   "(3) In the reward-model step, backward and padding dominate and evaluation is the cheap CUDA target; our DistilBERT scoring forward ties length-sorted PyTorch (0.94-1.17x on an L40S) and is 1.6x faster than the current scoring path, with the gain coming mostly from sorting and TF32. "
   "(4) Selection by k-center does not help reward-model accuracy at 5-20% budgets; it is at or below the fair random baseline.")
 P("**Limitations.** K-center has one seed per budget, so its gaps at 5% and 20% are within a random seed's spread; budgets above 20% and other k-center variants were not run on the official split. "
-  "The per-run result files of the 12-run grid were lost to a bug and accuracies come from logs. Laptop, A40 and L40S numbers are not comparable with each other and the optimised-kernel comparison is laptop-only. "
+  "The per-run result files of the 12-run grid were lost to a bug and accuracies come from logs. Laptop, A40 and L40S numbers are not comparable with each other; the optimised-kernel comparison at the official 20% scale (N = 128,592) is laptop-only, and the A40 comparison covers N up to 20,000. "
   "Embedding and reward-model timings are single runs; differences under about 5% are noise. Absolute accuracies (55-62%) are low because HH-RLHF labels are noisy and DistilBERT is small, so they are not comparable with published results for 7B-parameter reward models. "
   "The fp16 path, CPU/GPU overlap of tokenisation and the reward-model backward pass and training step were not built, so the reward model is only partly parallelised (profile plus the scoring forward).")
 
@@ -226,7 +233,7 @@ for r in ["[1] Y. Bai et al., Training a Helpful and Harmless Assistant with Rei
 d.add_page_break(); H1("Completion checklist (delete this page before submitting)")
 for t in ["DONE: DistilBERT CUDA forward vs PyTorch timed on an L40S (Table 6). Optional: re-run on an A40 if one frees up (the three queued jobs: cancel them or let them exit).",
           "Fill the two K-center cells of Table 7 from bench_local/official_scale_log.txt.",
-          "Run bench_v2 (optimised kernel on the A40) or keep the 'laptop-only' wording in 5.1.",
+          "DONE: A40 optimised-kernel comparison (Table 2b). Optional: add the full-scale A40 run (N = 128,592) when it finishes.",
           "Optional experiments: more k-center seeds at 10%, budgets above 20%.",
           "Fill Section 7 (presentation feedback); verify the references.",
           "Push the latest code (cembed/, slurm/, report/) to the GitHub repo and check the repo link; confirm the page count is 10 or fewer excluding references."]:
